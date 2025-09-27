@@ -1,0 +1,11 @@
+name: Upliftiq Scheduled Sends
+
+on:
+  schedule:
+    - cron: "*/15 * * * *" # every 15 min UTC
+
+jobs:
+  send_daily_quotes:
+    runs-on: ubuntu-latest
+    steps:
+      - run: curl -X POST "https://<YOUR_SUPABASE_PROJECT>.functions.supabase.co/sendDailyQuotes"
